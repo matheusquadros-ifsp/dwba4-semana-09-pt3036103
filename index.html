@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Home IFSP (PTBDWBC)</title>
+    <link rel="shortcut icon" href="https://raw.githubusercontent.com/DWBA4/dwba4_semana_imagens/refs/heads/master/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+      /* ── Carrossel ── */
+      .carousel-wrapper {
+        position: relative;
+        max-width: 860px;
+        margin: 24px auto 0;
+        text-align: center;
+      }
+
+      .carousel-titulo {
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 12px;
+      }
+
+      .carousel-slot {
+        width: 100%;
+        min-height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0f0f0;
+      }
+
+      .carousel-slot img {
+        max-width: 100%;
+        max-height: 480px;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .carousel-slot iframe {
+        display: block;
+        margin: 0 auto;
+      }
+
+      /* seta direita */
+      .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(80,80,80,0.75);
+        color: #fff;
+        border: none;
+        font-size: 22px;
+        padding: 10px 14px;
+        cursor: pointer;
+        border-radius: 3px;
+        z-index: 10;
+      }
+      .carousel-btn:hover { background: rgba(40,40,40,0.9); }
+      .carousel-btn.prev { left: 0; }
+      .carousel-btn.next { right: 0; }
+
+      /* bolinhas */
+      .carousel-dots {
+        margin-top: 14px;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #aaa;
+        cursor: pointer;
+        border: none;
+        padding: 0;
+      }
+      .dot.active { background: #555; }
+    </style>
+  </head>
+  <body>
+
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="eventos.html">EVENTOS</a>
+      <a href="contato.html">CONTATO</a>
+      <a href="index.html#cursos">CURSOS</a>
+      <a href="entrar.html">ENTRAR</a>
+      <a href="sobre.html" style="margin-left: auto;">SOBRE</a>
+    </nav>
+
+    <div class="banner">
+      <img src="https://github.com/DWBA4/dwba4_semana_imagens/blob/master/Logo.jpg?raw=true" alt="Logo IFSP"/>
+    </div>
+
+    <!-- ═══════════ CARROSSEL ═══════════ -->
+    <div class="carousel-wrapper">
+
+      <div id="carousel-titulo" class="carousel-titulo"></div>
+
+      <button class="carousel-btn prev" id="btn-prev">&#8249;</button>
+
+      <div class="carousel-slot" id="carousel-slot"></div>
+
+      <button class="carousel-btn next" id="btn-next">&#8250;</button>
+
+      <div class="carousel-dots" id="carousel-dots"></div>
+
+    </div>
+    <!-- ════════════════════════════════ -->
+
+    <div class="index-centro">
+
+      <h1 id="cursos">Cursos</h1>
+      <p><a href="ads.html">Análise e Desenvolvimento de Sistemas</a></p>
+      <p><a href="egp.html">Engenharia de Produção</a></p>
+      <p><a href="gti.html">Gestão em Tecnologia da Informação</a></p>
+      <p><a href="letras.html">Letras</a></p>
+      <p><a href="gp.html">Gestão Pública</a></p>
+
+    </div>
+
+    <footer>
+      <a href="index.html">
+        <img src="https://github.com/DWBA4/dwba4_semana_imagens/blob/master/MoveTop.png?raw=true" alt="MoveTop" height="40px"/>
+      </a>
+      &nbsp;|&nbsp;
+      <a href="https://www.facebook.com/ifsppirituba">
+        <img src="https://github.com/DWBA4/dwba4_semana_imagens/blob/master/facebook.png?raw=true" alt="Logo Facebook" height="40px"/>
+      </a>
+      <p>IFSP - Câmpus Pirituba - Av. Mutinga, 951 - Jardim Santo Elias - CEP: 05110-000 - São Paulo/SP - Contato: (011) 2504-0100</p>
+    </footer>
+
+    <script>
+      // ── Dados dos slides ──────────────────────────────────────────────
+      var slides = [
+        {
+          titulo: "",
+          tipo: "imagem",
+          src: "https://github.com/DWBA4/dwba4_semana_imagens/blob/master/A.png?raw=true",
+          alt: "Slide A"
+        },
+        {
+          titulo: "",
+          tipo: "imagem",
+          src: "https://github.com/DWBA4/dwba4_semana_imagens/blob/master/B.jpg?raw=true",
+          alt: "Slide B"
+        },
+        {
+          titulo: "",
+          tipo: "imagem",
+          src: "https://github.com/DWBA4/dwba4_semana_imagens/blob/master/C.jpg?raw=true",
+          alt: "Slide C"
+        },
+        {
+          titulo: "Conheça os desafios de inovação",
+          tipo: "video",
+          src: "https://www.youtube.com/embed/5g5LQe3m8Po",
+          iframeTitle: "Desafio de Inovação: webinar com executivos da empresa Sem Parar e representantes da Inova IFSP"
+        }
+      ];
+
+      var atual = 0;
+
+      // ── Referências DOM ───────────────────────────────────────────────
+      var slot   = document.getElementById("carousel-slot");
+      var titulo = document.getElementById("carousel-titulo");
+      var dotsEl = document.getElementById("carousel-dots");
+      var btnPrev = document.getElementById("btn-prev");
+      var btnNext = document.getElementById("btn-next");
+
+      // ── Criar bolinhas ────────────────────────────────────────────────
+      for (var i = 0; i < slides.length; i++) {
+        var dot = document.createElement("button");
+        dot.className = "dot";
+        dot.setAttribute("data-index", i);
+        dot.addEventListener("click", function() {
+          irPara(parseInt(this.getAttribute("data-index")));
+        });
+        dotsEl.appendChild(dot);
+      }
+
+      // ── Renderizar slide ──────────────────────────────────────────────
+      function renderizar(indice) {
+        var slide = slides[indice];
+
+        // Título
+        titulo.textContent = slide.titulo;
+
+        // Limpar slot via DOM
+        while (slot.firstChild) {
+          slot.removeChild(slot.firstChild);
+        }
+
+        if (slide.tipo === "imagem") {
+          var img = document.createElement("img");
+          img.src = slide.src;
+          img.alt = slide.alt;
+          slot.appendChild(img);
+        } else {
+          var iframe = document.createElement("iframe");
+          iframe.width  = "853";
+          iframe.height = "480";
+          iframe.src    = slide.src;
+          iframe.title  = slide.iframeTitle;
+          iframe.frameBorder = "0";
+          iframe.allow  = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          iframe.setAttribute("allowfullscreen", "");
+          slot.appendChild(iframe);
+        }
+
+        // Atualizar bolinhas
+        var dots = dotsEl.getElementsByClassName("dot");
+        for (var d = 0; d < dots.length; d++) {
+          dots[d].className = d === indice ? "dot active" : "dot";
+        }
+      }
+
+      // ── Navegação ─────────────────────────────────────────────────────
+      function irPara(indice) {
+        atual = (indice + slides.length) % slides.length;
+        renderizar(atual);
+      }
+
+      btnNext.addEventListener("click", function() { irPara(atual + 1); });
+      btnPrev.addEventListener("click", function() { irPara(atual - 1); });
+
+      // ── Inicializar ───────────────────────────────────────────────────
+      renderizar(0);
+    </script>
+
+  </body>
+</html>
